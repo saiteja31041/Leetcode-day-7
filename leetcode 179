@@ -1,0 +1,13 @@
+class Solution {
+    public String largestNumber(int[] nums) {
+        List<String> list = new ArrayList<>();
+        for(int i:nums){
+            list.add(i+"");
+        }
+        list.sort((a, b) -> (b + a).compareTo(a + b));
+        if("0".equals(list.get(0))){
+            return "0";
+        }
+        return String.join("",list);
+    }
+}
